@@ -1,0 +1,16 @@
+このサイトの書体 / Fonts used on this site
+
+jq-serif-intro.woff2, jq-serif-rest.woff2（ページの中の名前：JQ Serif）
+  元の書体 / Original font: Noto Serif CJK JP Light, Version 2.003
+  © 2017-2024 Adobe (http://www.adobe.com/).
+  出どころ / Source: https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/OTC/NotoSerifCJK-Light.ttc
+  変更 / Modified: このページで使う字だけに絞り、WOFF2 にした / subset to the characters used on this page, converted to WOFF2
+  使用許諾 / License: SIL Open Font License 1.1 → OFL-NotoSerifCJK.txt
+
+jq-mono.woff2（ページの中の名前：JQ Mono）
+  元の書体 / Original font: Anonymous Pro Regular, Version 1.003
+  Copyright (c) Mark Simonson 2009-2010. All rights reserved.
+  出どころ / Source: https://raw.githubusercontent.com/google/fonts/main/ofl/anonymouspro/AnonymousPro-Regular.ttf
+  変更 / Modified: このページで使う字だけに絞り、WOFF2 にした / subset to the characters used on this page, converted to WOFF2
+  名前 / Name: 予約された名前（Anonymous Pro）を使わないよう、書体の名前を JQ Mono に変えた（OFL 3条） / renamed to JQ Mono because of the Reserved Font Name (OFL condition 3)
+  使用許諾 / License: SIL Open Font License 1.1 → OFL-AnonymousPro.txt

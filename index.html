@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jinoquest</title>
+<meta name="description" content="映像と音楽を用いて、世界に１つのドキュメンタリーを制作するプロジェクト。">
+<link rel="canonical" href="https://lupisflora-n.github.io/jinoquest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jinoquest">
+<meta property="og:title" content="Jinoquest">
+<meta property="og:description" content="映像と音楽を用いて、世界に１つのドキュメンタリーを制作するプロジェクト。">
+<meta property="og:url" content="https://lupisflora-n.github.io/jinoquest/">
+<meta property="og:image" content="https://lupisflora-n.github.io/jinoquest/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Jinoquest", "url": "https://lupisflora-n.github.io/jinoquest/", "description": "映像と音楽を用いて、世界に１つのドキュメンタリーを制作するプロジェクト。", "sameAs": ["https://www.youtube.com/@ko00000hji", "https://x.com/Ko00000hji", "https://www.tiktok.com/@jinoquest"]}</script>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/jq-serif-intro.woff2?v=cd68b5b4a3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jq-mono.woff2?v=fe2e0073e3" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"JQ Serif";src:url(fonts/jq-serif-intro.woff2?v=cd68b5b4a3) format("woff2");font-weight:300;font-display:block;unicode-range:U+44,U+4A,U+61,U+63,U+65,U+69,U+6D-6F,U+71-75,U+79,U+3001-3002,U+3042,U+3044,U+304B-304C,U+3057,U+3059,U+305F,U+3064,U+3066,U+3068,U+306A-306B,U+306E,U+3078,U+3082,U+308B-308C,U+3092,U+30A7,U+30AD,U+30AF,U+30B7-30B8,U+30BF,U+30C8-30C9,U+30D7,U+30E1,U+30E5,U+30EA,U+30ED,U+30EF,U+30F3,U+30FC,U+4E00,U+4E16,U+4EBA,U+4F59,U+4F5C,U+50CF,U+5236,U+6620,U+697D,U+751F,U+7528,U+754C,U+884C,U+898B,U+89E6,U+8AB0,U+97F3,U+97FB,U+FF11}
+@font-face{font-family:"JQ Serif";src:url(fonts/jq-serif-rest.woff2?v=2b2154252d) format("woff2");font-weight:300;font-display:swap;unicode-range:U+20,U+22,U+2C-3A,U+43,U+45-46,U+4B,U+4D-4F,U+52-54,U+56,U+58-59,U+62,U+64,U+66,U+68,U+6A-6C,U+70,U+76,U+7A,U+201D,U+3000,U+3005,U+3046,U+3048,U+304A,U+304D-3053,U+3055-3056,U+3058,U+305A-305B,U+305D,U+3060-3061,U+3063,U+3065,U+3067,U+3069,U+306C-306D,U+306F-3070,U+3072-3073,U+3075-3076,U+307B-307C,U+307E-3081,U+3083-3084,U+3086-308A,U+308D,U+308F,U+3093,U+30A4,U+30A8,U+30AB,U+30B0,U+30B3,U+30B9,U+30C3,U+30C6,U+30CA,U+30CD,U+30CF,U+30D1,U+30D3,U+30DB,U+30DE,U+30E0,U+30E2,U+30E7,U+30E9,U+30EB-30EC,U+4E01,U+4E09,U+4E0D-4E0E,U+4E2D,U+4E38,U+4E3B,U+4E57,U+4ECA,U+4ED5,U+4ED8,U+4F38,U+4F53,U+4F55,U+4FEF,U+50B7,U+50C5,U+50D5,U+5143-5144,U+5149,U+5168,U+516B-516C,U+518D,U+51B7,U+51FA,U+5206-5207,U+521D,U+5230,U+524D,U+5265,U+529B,U+52D5,U+5343,U+5348,U+534A,U+53D6,U+53EF,U+5408,U+540A,U+540C,U+541B,U+5589,U+5632,U+56DE,U+5730,U+57C3,U+582A,U+5834,U+5857,U+5897,U+58C1,U+58CA,U+58F0,U+5909,U+5916,U+591A,U+591C,U+5922,U+592A,U+596A,U+5973-5974,U+59CB,U+5B50,U+5B63-5B64,U+5B9F,U+5BE7,U+5C0F,U+5C11,U+5C3D,U+5C40,U+5C45,U+5C4B,U+5D16,U+5E2B,U+5E74,U+5EA6-5EA7,U+5EF6,U+5F35,U+5F7C,U+5F85,U+5F8C,U+5FC3,U+5FC5,U+6027,U+602F,U+6065,U+606F,U+60A9-60AA,U+60B2,U+60B4,U+60C5,U+60DA,U+60F3,U+610F,U+611B,U+611F,U+61A7,U+6210,U+623B,U+6240,U+6249,U+624B,U+629C,U+632F,U+6372,U+6388,U+63A2,U+63BB,U+63E1,U+63FA,U+640D,U+64E6,U+6559,U+6587,U+65B0,U+65B9,U+65C5,U+65E5,U+660E,U+661F,U+6625,U+6642,U+666F,U+6697,U+66F2,U+66FF-6700,U+6708,U+671D,U+672A,U+6765,U+679C,U+67AF,U+683C,U+6A2A,U+6B21,U+6B4C,U+6B62-6B63,U+6B69,U+6B7B,U+6B8B,U+6C17,U+6C57,U+6C7A,U+6CD5,U+6CE3,U+6D41,U+6D77,U+6D88,U+6D99,U+6E56,U+6E9C,U+6EB6,U+6EC5,U+6F5C,U+7121,U+7136,U+713C,U+7167,U+7269,U+72EC,U+753B,U+7554,U+75B2,U+7621,U+767D,U+7684,U+76EE,U+7720,U+7729,U+7740,U+77E5,U+7948,U+79C1,U+7A0B,U+7A4D,U+7A7A,U+7A84,U+7ACB,U+7B11,U+7B54,U+7BC0,U+7C89,U+7D00,U+7D19,U+7D42,U+7D4C,U+7D50,U+7D75,U+7D9A,U+7DBB,U+7F6E,U+7F8E,U+7FA8-7FA9,U+80B2,U+80CC,U+81EA,U+81F4,U+826F,U+8272,U+82B1,U+82E6,U+840E,U+843D,U+8449,U+84CB,U+865A,U+8857,U+8896,U+88C2,U+899A,U+8A00,U+8A25,U+8A31,U+8A5E,U+8A8D,U+8A9E,U+8ABF,U+8B72,U+8CC7,U+8D70,U+8DB3,U+8E0A,U+8ECA,U+8EFD,U+8F2A,U+8FBC,U+8FD1,U+8FD4,U+9003,U+9006,U+901A,U+9023,U+9032,U+904B,U+904E,U+9053-9054,U+90E8,U+90ED,U+914A,U+9169,U+91CC,U+91D1,U+91E3,U+9318,U+9589,U+958B,U+9593,U+964D,U+9664,U+967D,U+9685,U+96E8,U+96EA,U+971E,U+9752,U+9803,U+9811,U+982D,U+984C,U+9854,U+98DB,U+98DF,U+98FE,U+9996,U+99AC,U+9AEA,U+9E7F,U+9ED2,U+FF1F}
+@font-face{font-family:"JQ Mono";src:url(fonts/jq-mono.woff2?v=fe2e0073e3) format("woff2");font-weight:400;font-display:block}
+</style>
+<link rel="stylesheet" href="style.css?v=e81e7c911d">
+<script src="main.js?v=f1baf3a71d" defer></script>
+<noscript><style>[data-yoin]{display:none}</style></noscript>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main>
+<section class="intro">
+<h1 class="mark" lang="en"><span class="ring" aria-hidden="true"></span><span>Jinoquest</span> <span>Documentary</span></h1>
+<div class="vt intro-v"><p>映像と<wbr>音楽を<wbr>用いて、<br>世界に<wbr>１つの<wbr>ドキュメンタリーを<br>制作する<wbr>プロジェクト。</p><p class="yoin" id="y-intro" data-state="a" data-motion="call" data-pa="3,6,12" data-pb="4,7,13" data-fa="12" data-fb="13" data-a="誰かの人生のワンシーンが見つかる。" data-b="あなたの人生のワンシーンが見つかるかもしれない。" data-srca="" data-srcb=""><span class="sr" aria-live="polite">誰かの人生のワンシーンが見つかる。</span><span class="yoin-chars" aria-hidden="true">誰かの人生のワンシーンが見つかる。</span></p></div>
+<button class="btn" type="button" data-yoin="y-intro" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button>
+<p class="src" id="y-intro-src"></p>
+<span class="cue" aria-hidden="true"></span>
+</section>
+<section class="works documentary" aria-labelledby="h-documentary">
+<h2 class="label" id="h-documentary" lang="en">Jinoquest Documentary</h2>
+<article class="scene" id="s-Yo1P_2kxpgo" style="--glow:rgba(92,85,88,.62)">
+<h3 class="title" id="t-Yo1P_2kxpgo">初雪</h3>
+<div class="frame" id="f-Yo1P_2kxpgo" data-thumb="https://i.ytimg.com/vi/Yo1P_2kxpgo/maxres1.jpg"><p class="tc">2026.11.28</p><p class="yoin" id="y-Yo1P_2kxpgo" data-state="a" data-motion="snow" data-pa="5" data-pb="" data-a="そんな奴　笑う資格もない" data-b="ただ笑えたら良かったのに" data-srca="" data-srcb="ショートの題より"><span class="sr" aria-live="polite">そんな奴　笑う資格もない</span><span class="yoin-chars" aria-hidden="true">そんな奴　笑う資格もない</span></p><button class="playmark" type="button" data-play="Yo1P_2kxpgo" aria-controls="f-Yo1P_2kxpgo" aria-describedby="t-Yo1P_2kxpgo"><span class="sr">再生</span></button></div>
+<p class="src" id="y-Yo1P_2kxpgo-src"></p>
+<div class="actions"><button class="btn" type="button" data-yoin="y-Yo1P_2kxpgo" aria-describedby="t-Yo1P_2kxpgo" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button><button class="btn" type="button" data-play="Yo1P_2kxpgo" aria-controls="f-Yo1P_2kxpgo" aria-describedby="t-Yo1P_2kxpgo">再生</button><a class="ext" href="https://www.youtube.com/watch?v=Yo1P_2kxpgo" target="_blank" rel="noopener" aria-describedby="t-Yo1P_2kxpgo">YouTubeで開く</a></div>
+<details class="lyr"><summary>歌詞</summary><div class="lyrics">積もるような<wbr>雪は<wbr>滅多にないから
+心踊るのは今でも変わらない　<wbr>僕だけかな
+
+でも明日食うためのお金もない
+はしゃいでいるのも<wbr>居た<wbr>堪れない　<wbr>カーテンを閉めた
+
+雪の降る街　<wbr>苦しくて泣いていた
+春に溶けて海に戻ることもない　<wbr>見窄らしいだけの涙
+雪の降る街　<wbr>来る日も探していた
+なんの後ぐされなく笑える場所　<wbr>どこかに必ず
+
+暗い部屋の体育座り　<wbr>スマホの通知
+調子はどう？　<wbr>最悪なんて言えない　<wbr>だから返せない
+
+ほらそんなやつ笑う資格もない
+傷つけられても致し方ない　<wbr>そんなわけねえよ
+
+雪の降る街　<wbr>苦しくて泣いていた
+実はあの雪だるまも出来損ない　<wbr>それでも笑顔に作るもの
+
+悴んだ手のまま進むこと　<wbr>怯えて立ち尽くした
+また季節がひとつ変わる　<wbr>変われない僕を嘲る
+
+雪の降る街　<wbr>苦しくて泣いていた
+馬鹿丸出しで外へと飛び出して　<wbr>ただ笑えたらよかったのに
+雪の降る街　<wbr>来る日も探していた
+初雪に俯いた丸い背中　<wbr>君はきっとあの日の僕なんだろ？</div></details>
+</article>
+<article class="scene" id="s-dhuuzpP8MlE" style="--glow:rgba(89,74,66,.62)">
+<h3 class="title" id="t-dhuuzpP8MlE">Suzuki</h3>
+<div class="frame" id="f-dhuuzpP8MlE" data-thumb="https://i.ytimg.com/vi/dhuuzpP8MlE/maxres2.jpg"><p class="tc">2026.11.14</p><p class="yoin" id="y-dhuuzpP8MlE" data-state="a" data-motion="road" data-pa="" data-pb="" data-a="この道はどこまでも続いていく" data-b="この道よどこまでも続いていけ" data-srca="歌詞より" data-srcb="同じ曲の後半より"><span class="sr" aria-live="polite">この道はどこまでも続いていく</span><span class="yoin-chars" aria-hidden="true">この道はどこまでも続いていく</span></p><button class="playmark" type="button" data-play="dhuuzpP8MlE" aria-controls="f-dhuuzpP8MlE" aria-describedby="t-dhuuzpP8MlE"><span class="sr">再生</span></button></div>
+<p class="src" id="y-dhuuzpP8MlE-src">歌詞より</p>
+<div class="actions"><button class="btn" type="button" data-yoin="y-dhuuzpP8MlE" aria-describedby="t-dhuuzpP8MlE" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button><button class="btn" type="button" data-play="dhuuzpP8MlE" aria-controls="f-dhuuzpP8MlE" aria-describedby="t-dhuuzpP8MlE">再生</button><a class="ext" href="https://www.youtube.com/watch?v=dhuuzpP8MlE" target="_blank" rel="noopener" aria-describedby="t-dhuuzpP8MlE">YouTubeで開く</a></div>
+<details class="lyr"><summary>歌詞</summary><div class="lyrics">今日もまだ扉を開けられず
+決めつける　<wbr>ここが僕の世界の全て
+兄ちゃんがそんな僕を見かねて
+もう<wbr>乗らないからって<wbr>譲ってくれた<wbr>軽自動車
+
+ナイトクルージング　<wbr>午前2時を回る頃
+目的地なんて無く走るけど　<wbr>この道はどこまでも続いていく
+
+誰からともなく<wbr>笑われてる<wbr>気がしてる
+息を止めてじっとしてたのに
+ハンドルを握る手には冷や汗　<wbr>逃げ出せ
+声ひとつもしないとこまで<wbr>連れてってくれ
+
+ナイトクルージング　<wbr>午前2時を回る頃
+ハイビーム、<wbr>照らして　<wbr>笑える未来を
+明けない夜に何を祈ってる？　<wbr>分かってるけど
+
+この<wbr>パレットで<wbr>夜の<wbr>空白を<wbr>塗りつぶして
+余ったその<wbr>白や<wbr>黒で<wbr>新しい<wbr>朝を<wbr>想像しよう
+
+ナイトクルージング　<wbr>午前2時を回る頃
+この道よどこまでも続いていけ</div></details>
+</article>
+<article class="scene" id="s-859BLh0PEaM" style="--glow:rgba(38,41,43,.62)">
+<h3 class="title" id="t-859BLh0PEaM">Sayonara。</h3>
+<div class="frame" id="f-859BLh0PEaM" data-thumb="https://i.ytimg.com/vi/859BLh0PEaM/maxresdefault.jpg"><p class="tc">2026.09.13</p><p class="yoin" id="y-859BLh0PEaM" data-state="a" data-motion="farewell" data-pa="4" data-pb="7" data-a="そうか、これはきっとまたねじゃない" data-b="これはきっと、さよならなんだ" data-srca="歌詞より" data-srcb=""><span class="sr" aria-live="polite">そうか、これはきっとまたねじゃない</span><span class="yoin-chars" aria-hidden="true">そうか、これはきっとまたねじゃない</span></p><button class="playmark" type="button" data-play="859BLh0PEaM" aria-controls="f-859BLh0PEaM" aria-describedby="t-859BLh0PEaM"><span class="sr">再生</span></button></div>
+<p class="src" id="y-859BLh0PEaM-src">歌詞より</p>
+<div class="actions"><button class="btn" type="button" data-yoin="y-859BLh0PEaM" aria-describedby="t-859BLh0PEaM" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button><button class="btn" type="button" data-play="859BLh0PEaM" aria-controls="f-859BLh0PEaM" aria-describedby="t-859BLh0PEaM">再生</button><a class="ext" href="https://www.youtube.com/watch?v=859BLh0PEaM" target="_blank" rel="noopener" aria-describedby="t-859BLh0PEaM">YouTubeで開く</a></div>
+<details class="lyr"><summary>歌詞</summary><div class="lyrics">ビルのエントランスを抜けると　<wbr>自然と小さな溜め息を落とす
+そして<wbr>言葉の<wbr>連なりじゃ<wbr>到達できない<wbr>感情の<wbr>１つひとつを<wbr>訥々と<wbr>喉元へと<wbr>運んだ
+
+成果主義の酩酊　<wbr>通り過ぎる映像は霞んでいて
+
+青年が<wbr>人の<wbr>空虚さを<wbr>語る<wbr>映画みたいだ　<wbr>僕は<wbr>目に<wbr>映る<wbr>景色の<wbr>輪郭を<wbr>丁寧に<wbr>切り<wbr>取った
+どの<wbr>シーンを<wbr>切り<wbr>抜いたってそれが<wbr>スマホの<wbr>壁紙になるような　<wbr>そんな人生を夢見ていた
+
+あれから月日経った　<wbr>あの子が置いていった花は　<wbr>明け方　<wbr>萎びていた
+そうか、<wbr>これはきっとまたねじゃない　<wbr>さよなら</div></details>
+</article>
+<article class="scene" id="s-m6yMfzpXVxw" style="--glow:rgba(40,41,51,.62)">
+<h3 class="title" id="t-m6yMfzpXVxw">絵画 -コンテ</h3>
+<div class="frame" id="f-m6yMfzpXVxw" data-thumb="https://i.ytimg.com/vi/m6yMfzpXVxw/maxres2.jpg"><p class="tc">2026.05.06</p><p class="yoin" id="y-m6yMfzpXVxw" data-state="a" data-motion="shatter" data-pa="11" data-pb="11" data-a="どうせ人はいつか死ぬ　その前にあなたを壊したい" data-b="どうせ人はいつか死ぬ　いつか死ぬあなたを愛したい" data-srca="歌詞より" data-srcb="同じ曲の後半より"><span class="sr" aria-live="polite">どうせ人はいつか死ぬ　その前にあなたを壊したい</span><span class="yoin-chars" aria-hidden="true">どうせ人はいつか死ぬ　その前にあなたを壊したい</span></p><button class="playmark" type="button" data-play="m6yMfzpXVxw" aria-controls="f-m6yMfzpXVxw" aria-describedby="t-m6yMfzpXVxw"><span class="sr">再生</span></button></div>
+<p class="src" id="y-m6yMfzpXVxw-src">歌詞より</p>
+<div class="actions"><button class="btn" type="button" data-yoin="y-m6yMfzpXVxw" aria-describedby="t-m6yMfzpXVxw" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button><button class="btn" type="button" data-play="m6yMfzpXVxw" aria-controls="f-m6yMfzpXVxw" aria-describedby="t-m6yMfzpXVxw">再生</button><a class="ext" href="https://www.youtube.com/watch?v=m6yMfzpXVxw" target="_blank" rel="noopener" aria-describedby="t-m6yMfzpXVxw">YouTubeで開く</a></div>
+<details class="lyr"><summary>歌詞</summary><div class="lyrics">どうせ人はいつか死ぬ　<wbr>その前にあなたを壊したい
+壁のひと隅に埃　<wbr>人知れずあなたは怯える
+
+眩しくて閉め切った朝には　<wbr>足音に息を潜める　<wbr>そっと
+
+テレビのリモコンを探す　<wbr>生きていくためだけに笑う
+やがて疲れ切って眠る　<wbr>横顔にまた海が流る
+
+正しく生きるあなたは絵画　<wbr>たらし込みの髪が揺れる
+飾られた美しい絵画　<wbr>この部屋には不釣り合い
+
+どうせ人はいつか死ぬ　<wbr>いつか死ぬあなたを愛したい
+擦れて剥がれ落ちてゆく　<wbr>あなたの綻びを愛したい</div></details>
+</article>
+</section>
+<section class="works station" aria-labelledby="h-station">
+<h2 class="label" id="h-station" lang="en">Jinoquest Station</h2>
+<article class="scene" id="s-m4KXJeXJ9Ck" style="--glow:rgba(62,59,59,.62)">
+<h3 class="title" id="t-m4KXJeXJ9Ck">エンドレス</h3>
+<div class="frame" id="f-m4KXJeXJ9Ck" data-thumb="https://i.ytimg.com/vi/m4KXJeXJ9Ck/maxres1.jpg"><p class="tc">2026.10.24</p><p class="yoin" id="y-m4KXJeXJ9Ck" data-state="a" data-motion="mirror" data-pa="4" data-pb="4" data-a="教えて　あの子の美しさを" data-b="教えて　私の美しさを" data-srca="歌詞より" data-srcb="同じ曲の後半より"><span class="sr" aria-live="polite">教えて　あの子の美しさを</span><span class="yoin-chars" aria-hidden="true">教えて　あの子の美しさを</span></p><button class="playmark" type="button" data-play="m4KXJeXJ9Ck" aria-controls="f-m4KXJeXJ9Ck" aria-describedby="t-m4KXJeXJ9Ck"><span class="sr">再生</span></button></div>
+<p class="src" id="y-m4KXJeXJ9Ck-src">歌詞より</p>
+<div class="actions"><button class="btn" type="button" data-yoin="y-m4KXJeXJ9Ck" aria-describedby="t-m4KXJeXJ9Ck" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button><button class="btn" type="button" data-play="m4KXJeXJ9Ck" aria-controls="f-m4KXJeXJ9Ck" aria-describedby="t-m4KXJeXJ9Ck">再生</button><a class="ext" href="https://www.youtube.com/watch?v=m4KXJeXJ9Ck" target="_blank" rel="noopener" aria-describedby="t-m4KXJeXJ9Ck">YouTubeで開く</a></div>
+<details class="lyr"><summary>歌詞</summary><div class="lyrics">捲し立てるインスタのリール　<wbr>もう終わりこの悩み
+なのに少し気になって　<wbr>また手を伸ばす
+
+誰もが羨むようなおしゃれして　<wbr>袖振れば彼もが見惚れる
+彼女に<wbr>憧れている<wbr>私はどこまでもひとりぼっち
+
+少しだけでも<wbr>近づきたくて<wbr>髪の<wbr>色や<wbr>ネイルを<wbr>変えた
+するとどうだろうか　<wbr>自然と街を歩ける私がいた
+
+あなたらしく頑張ればいいよ　<wbr>できることからでいいよ
+悩みは尽きないし逃げられない　<wbr>私は私から
+明日は今日よりもいいよ　<wbr>今よりずっと正しいよ
+教えて　<wbr>あの子の美しさを
+
+あの日あの時いつも感じてた　<wbr>恥じらいはいつの間に消えた
+認めてくれる人も増えたのに　<wbr>孤独はなくならなかった
+
+もうこれっきり　<wbr>ビリビリに<wbr>八つ<wbr>裂かれた<wbr>心に<wbr>瘡蓋を
+ぶっ壊れた顔には白粉を
+
+憧れの自分に変わっていても　<wbr>結局のところ変えられない
+私の心は　<wbr>切り抜いてよ美しいとこだけ
+
+いつまで頑張ればいいの？　<wbr>どこから始めればいいの？
+可愛くなりたくて仕方がない　<wbr>次から次に
+明日は今日よりもいいよ　<wbr>今よりずっと正しいよ
+教えて　<wbr>私の美しさを
+
+捲し立てるインスタのリール　<wbr>この旅に終わりはない
+人の意見が気になって　<wbr>その度自分の感性を着せ替えて
+変わってく自分　<wbr>それこそ私　<wbr>なら変わらないこの心は何？
+答えはちょっと待って　<wbr>この<wbr>動画を<wbr>見たらすぐにわかるから</div></details>
+</article>
+<article class="scene" id="s-E0ByB6istSs" style="--glow:rgba(36,53,75,.62)">
+<h3 class="title" id="t-E0ByB6istSs">祈りと雨音</h3>
+<div class="frame" id="f-E0ByB6istSs" data-thumb="https://i.ytimg.com/vi/E0ByB6istSs/maxres3.jpg"><p class="tc">2026.10.03</p><p class="yoin" id="y-E0ByB6istSs" data-state="a" data-motion="rain" data-pa="9" data-pb="8" data-a="涙は流さない2人　悲しまぬために" data-b="どうかこの涙よ　あの子に雨を降らせて" data-srca="" data-srcb=""><span class="sr" aria-live="polite">涙は流さない2人　悲しまぬために</span><span class="yoin-chars" aria-hidden="true">涙は流さない2人　悲しまぬために</span></p><button class="playmark" type="button" data-play="E0ByB6istSs" aria-controls="f-E0ByB6istSs" aria-describedby="t-E0ByB6istSs"><span class="sr">再生</span></button></div>
+<p class="src" id="y-E0ByB6istSs-src"></p>
+<div class="actions"><button class="btn" type="button" data-yoin="y-E0ByB6istSs" aria-describedby="t-E0ByB6istSs" data-label-a="余韻に触れる" data-label-b="もとの一行へ">余韻に触れる</button><button class="btn" type="button" data-play="E0ByB6istSs" aria-controls="f-E0ByB6istSs" aria-describedby="t-E0ByB6istSs">再生</button><a class="ext" href="https://www.youtube.com/watch?v=E0ByB6istSs" target="_blank" rel="noopener" aria-describedby="t-E0ByB6istSs">YouTubeで開く</a></div>
+<details class="lyr"><summary>歌詞</summary><div class="lyrics">何世紀も降らない雨　<wbr>焼け落ちた文明
+残された生物は　<wbr>僅かに与えられた青を奪い合う
+
+小さな湖の畔でふたりはともに
+頭だけに付けた錘　<wbr>吊したてり法師　<wbr>逆さにして
+
+光の音に揺さぶられ　<wbr>目を覚ましたぼくら
+泣きそうな顔で笑うのが　<wbr>もう許せなかった
+
+”雨音のさんざめく<wbr>星を<wbr>僕見つけよう
+それまで<wbr>君はこの<wbr>湖で<wbr>生き<wbr>延びて”
+
+涙は流さないふたり　<wbr>悲しまぬために
+授けた日除けの首飾り　<wbr>夜明けの空に旅程と愛を
+
+三千里歩いたところで　<wbr>彼は力尽きた
+あの湖も近いうち　<wbr>枯れてしまうだろうか
+
+よく<wbr>頑張ったなと<wbr>太陽と<wbr>月が<wbr>笑う
+彼は頭を掻きむしって　<wbr>くそくらえと泣いた
+
+&quot;どうかこの涙よ　<wbr>あの子に雨を降らして&quot;
+そして<wbr>彼は<wbr>崖を<wbr>逆さまにゆっくりと<wbr>降っていく</div></details>
+</article>
+</section>
+<section class="shorts" aria-labelledby="h-shorts">
+<h2 class="label" id="h-shorts">ショート</h2>
+<ul class="reel">
+<li class="short"><div class="card" id="c-h5dFC1dJ4KA"><img class="thumb" src="https://i.ytimg.com/vi/h5dFC1dJ4KA/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="h5dFC1dJ4KA" aria-controls="c-h5dFC1dJ4KA"><span class="playmark" aria-hidden="true"></span><span class="card-title">雪を見て、ただ笑えたら良かったのに</span></button></div></li>
+<li class="short"><div class="card" id="c--o6iMTkE_ig"><img class="thumb" src="https://i.ytimg.com/vi/-o6iMTkE_ig/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="-o6iMTkE_ig" aria-controls="c--o6iMTkE_ig"><span class="playmark" aria-hidden="true"></span><span class="card-title">この道はどこまでも続いていく。</span></button></div></li>
+<li class="short"><div class="card" id="c--dY80mYK13c"><img class="thumb" src="https://i.ytimg.com/vi/-dY80mYK13c/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="-dY80mYK13c" aria-controls="c--dY80mYK13c"><span class="playmark" aria-hidden="true"></span><span class="card-title">Reflection Eternal - Nujabes Covered by Jinoquest</span></button></div></li>
+<li class="short"><div class="card" id="c-Lc9m1MqjL-8"><img class="thumb" src="https://i.ytimg.com/vi/Lc9m1MqjL-8/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="Lc9m1MqjL-8" aria-controls="c-Lc9m1MqjL-8"><span class="playmark" aria-hidden="true"></span><span class="card-title">2026.10.24 17:00</span></button></div></li>
+<li class="short"><div class="card" id="c-0xmLe8U-b6A"><img class="thumb" src="https://i.ytimg.com/vi/0xmLe8U-b6A/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="0xmLe8U-b6A" aria-controls="c-0xmLe8U-b6A"><span class="playmark" aria-hidden="true"></span><span class="card-title">雨のない世界を、生き延びて。</span></button></div></li>
+<li class="short"><div class="card" id="c-RRtNQdeQ4so"><img class="thumb" src="https://i.ytimg.com/vi/RRtNQdeQ4so/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="RRtNQdeQ4so" aria-controls="c-RRtNQdeQ4so"><span class="playmark" aria-hidden="true"></span><span class="card-title">あれはきっと、またねじゃない。</span></button></div></li>
+<li class="short"><div class="card" id="c-8ao-Umm-Yog"><img class="thumb" src="https://i.ytimg.com/vi/8ao-Umm-Yog/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="8ao-Umm-Yog" aria-controls="c-8ao-Umm-Yog"><span class="playmark" aria-hidden="true"></span><span class="card-title">どうせ人はいつか死ぬ　その前にあなたを壊したい</span></button></div></li>
+<li class="short"><div class="card" id="c-px5Ha94TCeA"><img class="thumb" src="https://i.ytimg.com/vi/px5Ha94TCeA/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="px5Ha94TCeA" aria-controls="c-px5Ha94TCeA"><span class="playmark" aria-hidden="true"></span><span class="card-title">2026.05.06公開</span></button></div></li>
+<li class="short"><div class="card" id="c-cvp9dGmYgc8"><img class="thumb" src="https://i.ytimg.com/vi/cvp9dGmYgc8/oar2.jpg" alt="" loading="lazy" decoding="async"><button class="card-btn" type="button" data-play="cvp9dGmYgc8" aria-controls="c-cvp9dGmYgc8"><span class="playmark" aria-hidden="true"></span><span class="card-title">2026.05.06. 21:00</span></button></div></li>
+</ul>
+</section>
+<footer class="credits"><p lang="en">Music / Video : Kohji Onishi</p><p lang="en">From Yokohama, Japan</p><nav class="links"><a href="https://www.youtube.com/@ko00000hji" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/Ko00000hji" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@jinoquest" target="_blank" rel="noopener">TikTok</a></nav></footer>
+</main>
+</body>
+</html>

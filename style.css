@@ -1,0 +1,466 @@
+/* Jinoquest 本番の1ページ：見た目
+   決まりは docs/style_guide.md。数値は見本C（concepts/c/）のもの。
+   書体の @font-face は、使う字が変わるたびに作り直すので index.html の中にある（tools/build.py が書く）。 */
+
+/* ── 色（2章） ── */
+:root {
+  --bg: #111;
+  --outside: #0a0a0a;               /* PC で1列の外側 */
+  --ink: #eee;
+  --soft: rgba(238, 238, 238, .64); /* 弱い文字（#9e9e9e 相当。地との差 7.0:1） */
+  --faint: #8b8b8b;                 /* 注記・日付。見本より濃くした（地との差 5.5:1） */
+  --rule: rgba(238, 238, 238, .16);
+  --serif: "JQ Serif", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --mono: "JQ Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--outside); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  position: relative;
+  max-width: 600px;          /* 1列の幅（4章） */
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 1.8;
+  line-break: strict;        /* 行頭に小さい「ュ」などを置かない（3章） */
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+/* 画面には出さず、読み上げにだけ渡す */
+.sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* ── ざらつき（5章）：画面全体に細かい粒子。濃さ .07、1.2秒で6段階に揺れる ── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 40;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, -1%); }
+  80%  { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── 押すところ（高さ 44px 以上） ── */
+.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 10px 16px 10px 20px;
+  border: 1px solid rgba(238, 238, 238, .32);
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+  letter-spacing: .32em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color .5s, opacity .5s;
+}
+@media (hover: hover) {
+  .btn:hover { border-color: rgba(238, 238, 238, .75); }
+}
+.btn[aria-disabled="true"] { opacity: .35; cursor: default; }
+
+/* 出どころの注記 */
+.src {
+  min-height: 1.7em;
+  color: var(--faint);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+}
+
+/* ── 縦書き ── */
+.vt { writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; text-orientation: mixed; }
+
+/* ── 余韻（5章）：一字ずつの箱に並べる（見本Cと同じ）。離せない字どうし（禁則）は .tie にまとめる ── */
+.yoin-chars .ch { display: inline-block; white-space: pre; }
+.yoin-chars .tie { display: inline-block; white-space: nowrap; }
+
+/* ── 1. 入口：左上の印、縦書きの二文、「余韻に触れる」 ── */
+.intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 96px 16px 72px;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 38%, rgba(238, 238, 238, .05), transparent 70%);
+}
+
+/* 印「Jinoquest / Documentary」（初雪・Suzuki の映像の左上の印から） */
+.mark {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  z-index: 3;
+  color: rgba(238, 238, 238, .88);
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.25;
+  letter-spacing: .04em;
+}
+.mark span { display: block; position: relative; }
+.mark .ring {
+  position: absolute;
+  left: -10px;
+  top: -8px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(238, 238, 238, .5);
+  border-radius: 50%;
+}
+
+/* 縦書きの二文。高さは見本Cの min(60svh, 500px)。
+   背の低い画面（横向きのスマホなど）で字が切れないよう、下限 360px を足した */
+.intro-v {
+  height: clamp(360px, 60vh, 500px);
+  height: clamp(360px, 60svh, 500px);
+  font-size: clamp(18px, 5.3vw, 24px);
+  letter-spacing: .32em;
+  line-height: 2.5;
+}
+.intro-v p + p { margin-block-start: 1.2em; }
+.intro .src { text-align: center; }
+
+/* 下へ続くことを示す細い線 */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 5vh;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(rgba(238, 238, 238, .55), transparent);
+  transform-origin: top;
+  animation: cue 2.6s ease-in-out infinite;
+}
+@keyframes cue {
+  0%, 100% { opacity: .15; transform: scaleY(.6); }
+  50%      { opacity: .75; transform: scaleY(1); }
+}
+
+/* ── 2. 作品：1曲ずつ「場面」として（見本C） ── */
+.works { padding: 10vh 16px 4vh; }
+
+/* 区切りの名前（作品／ショート／それ以前の記録）と、右へ伸びる細い線 */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 4px 8vh;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: .42em;
+}
+.label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.scene { margin-bottom: 13vh; }
+.scene .title {
+  margin: 0 4px;
+  font-size: clamp(26px, 7.6vw, 34px);   /* 4章 */
+  font-weight: 300;
+  letter-spacing: .14em;
+  line-height: 1.3;
+}
+
+/* 映像の一場面のような枠。真ん中に、その曲の MV の平均色をかすかにぼかす（--glow は場面ごと） */
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: radial-gradient(ellipse 78% 72% at 50% 40%, var(--glow), transparent 72%), #0a0a0a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05), inset 0 0 70px rgba(0, 0, 0, .85);
+}
+.tc {   /* 公開日 */
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+.frame .yoin, .frame .line {   /* 場面の一行（4章） */
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 24%;
+  font-size: clamp(14px, 4.1vw, 17px);
+  letter-spacing: .07em;
+  line-height: 1.85;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+}
+/* 場面の絵（決定十七）：「余韻に触れる」で裏の一行へ移る時だけ、枠に浮かぶ。もとの一行へ戻ると消える。
+   .thumb は main.js が初めて押された時に作る（それまで読み込まない）。下を暗くして一行を読めるようにする */
+.frame .thumb {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity .9s ease;   /* main.js の NEAR と同じ長さ */
+}
+.frame .thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .2) 70%, rgba(0, 0, 0, .5) 100%);
+}
+.frame.lit .thumb { opacity: 1; }
+.frame .tc, .frame .yoin, .frame .line, .frame .playmark { z-index: 1; }
+/* 再生の印。作品の場面では、押すと再生するボタン（決定二十四）。絵と一緒に浮かび、それまでは見えず押せない（決定十九・二十）。
+   枠の下の「再生」も残す（決定二十二）。ショートの札では、はじめから出す飾り（押す所は札全体） */
+.frame .playmark {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;                                    /* 消えていく途中も押せない */
+  transition: opacity .9s ease, visibility 0s linear .9s;   /* main.js の NEAR と同じ長さ */
+}
+.frame.lit .playmark { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .9s ease, visibility 0s; }
+.frame .playmark:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.playmark {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 1px solid rgba(238, 238, 238, .55);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .3);
+  pointer-events: none;
+}
+.playmark::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  border-style: solid;
+  border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent rgba(238, 238, 238, .85);
+}
+.frame.playing .tc, .frame.playing .yoin, .frame.playing .line, .frame.playing .playmark { display: none; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* キーボードで動画へ移った時の印。動画の中に入った選択は :focus-visible に当たらないので :focus-within で見て、
+   最後の操作がキーボードの時だけ出す（main.js が html に data-input を付ける）。枠の外側は .frame で切れるので内側に描く */
+[data-input="key"] .frame iframe:focus-within,
+[data-input="key"] .card iframe:focus-within { outline: 1px solid var(--ink); outline-offset: -2px; }
+
+.scene .src { margin: 10px 4px 0; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 10px 4px 0;
+}
+.ext {   /* YouTubeで開く */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-underline-offset: 4px;
+}
+
+/* 歌詞：各曲の下で開く（4章：15px／行間 2.15） */
+/* 開くところは、枠で囲んだ幅いっぱいのボタン（決定十七）。開くと矢印が上を向く */
+details.lyr { margin: 18px 4px 0; }
+details.lyr summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 12px 0;
+  border: 1px solid rgba(238, 238, 238, .45);
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: .32em;
+  list-style: none;
+  cursor: pointer;
+}
+details.lyr summary::-webkit-details-marker { display: none; }
+details.lyr summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+details.lyr[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+.lyrics {
+  padding: 2px 0 12px;
+  color: rgba(238, 238, 238, .84);
+  font-size: 15px;
+  letter-spacing: .06em;
+  line-height: 2.15;
+  white-space: pre-line;
+}
+
+/* ── 3. ショート：縦長の札を横に並べ、指で横に送る（docs/structure.md 2章） ── */
+.shorts { padding: 6vh 0 8vh; }
+.shorts .label { margin: 0 20px 5vh; }
+.reel {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 20px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 238, 238, .2) transparent;
+}
+.short { flex: 0 0 auto; width: min(46vw, 200px); scroll-snap-align: start; }
+.card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 5px;
+  background: radial-gradient(ellipse 90% 60% at 50% 35%, rgba(238, 238, 238, .05), transparent 70%), #0a0a0a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 0 60px rgba(0, 0, 0, .85);
+}
+.card-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  padding: 14px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.card-btn:focus-visible { outline-offset: -3px; }   /* 札の外側は切れるので内側に */
+.card-title {
+  font-size: 13px;
+  letter-spacing: .06em;
+  line-height: 1.7;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+  overflow-wrap: anywhere;
+}
+/* 札の絵（決定十七）：縦長の絵を敷き、下を暗くして題を読めるようにする。絵が読めない時は、今までの暗い札のまま */
+.card .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .25) 42%, transparent 62%);
+  pointer-events: none;
+}
+.card-title { position: relative; }
+.card .playmark { top: 46%; width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+.card .playmark::after { left: 14px; top: 10px; border-width: 8px 0 8px 12px; }
+.card.playing .card-btn { display: none; }
+.card.playing .thumb { display: none; }
+.card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ── 4. それ以前の記録（作品と同じ形）、5. 終わり ── */
+.earlier { padding: 14vh 16px 4vh; }   /* 作品と同じ形。区切りの前に少し長めの間 */
+.credits {
+  padding: 12vh 20px 16vh;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .16em;
+  line-height: 2.2;
+  text-align: center;
+}
+.credits .links { display: flex; justify-content: center; gap: 24px; margin-top: 24px; }
+.credits .links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+
+/* ── 「動きを減らす」設定（5章）：粒子と線を止める。余韻は main.js で切り替えだけにする ── */
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  .cue { animation: none; opacity: .4; }
+  .btn { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame .thumb, .frame .playmark, .frame.lit .playmark { transition: none; }   /* 絵と印は浮かばせず、すっと切り替える */
+}
+
+/* ── ページを開いた時（決定二十一）：言葉が闇から立ち上がる ──
+   入口の二文は、上から下へ字が降りてくるように現れ、少し遅れて余韻の一行、最後に「余韻に触れる」と印。
+   下の区画は、画面に入る時に静かに浮かび上がる（main.js が .veil を付け外しする）。
+   JS が無い時は .veil が付かないので、そのまま見える。「動きを減らす」設定では、どれも動かさない */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-v p { animation: rise-text 2.6s cubic-bezier(.3,.6,.3,1) .4s backwards; }   /* 終わったら切り取りを残さない */
+  .intro-v p + p { animation-delay: 2.2s; animation-duration: 2.2s; }
+  .intro [data-yoin], .intro .src { animation: rise-soft 1.4s ease 3.9s both; }
+  .intro .mark { animation: rise-soft 1.8s ease 4.4s both; }
+  .intro .cue { animation: rise-soft 1.4s ease 5s both, cue 2.6s ease-in-out 6.4s infinite; }
+  .veil { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+  .unveil { transition: opacity 1.6s ease, transform 1.6s cubic-bezier(.2,.7,.2,1), filter 1.6s ease; }
+}
+@keyframes rise-text {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); filter: blur(4px); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); filter: blur(0px); }
+}
+@keyframes rise-soft {
+  from { opacity: 0; filter: blur(3px); visibility: hidden; }   /* 見えるまでは押せない */
+  to   { opacity: 1; filter: blur(0px); }
+}
+
+/* 文の区切り（決定二十四）：読み切りやすいまとまりの切れ目（index.html の <wbr>）でだけ折る。
+   まとまりが一段に入りきらない時だけ、その中で折る（はみ出さないための逃げ道） */
+.intro-v p, .lyrics { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 再生を押した時、余韻の一行が歌詞のボタンへ吸い込まれていく層（決定二十六。main.js の absorb） */
+.yoin-flight { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.yoin-flight span { position: absolute; white-space: pre; color: var(--ink); text-shadow: 0 1px 3px rgba(0, 0, 0, .85); will-change: transform, opacity; }
